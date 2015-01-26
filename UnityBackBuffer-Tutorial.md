@@ -1,6 +1,8 @@
-How to create a Unity 4.6+ application with a video backbiter.
+# How to create a Unity 4.6+ application with a video/webcam backbuffer.
 
-I borrowed a lot of text in the tutorial from  [this example (Unity 3)](http://jaymayblog.blogspot.com/2012/08/camera-feed-background-in-unity.html).  However, this earlier tutorial is a little old and didn't work out of the box on Unity 4.6.
+In this tutorial (which is demonstrated in the git repository) I will show you how to place a web camera video in the background of a Unity 4.6 application.  This is required for video-see through Augmented Reality. 
+
+Ack:  I borrowed a lot of text in the tutorial from  [this example (Unity 3)](http://jaymayblog.blogspot.com/2012/08/camera-feed-background-in-unity.html).  However, this earlier tutorial is a little old and didn't work out of the box on Unity 4.6.
 
 So I made some modifications...Here is my tutorial:
 
@@ -78,4 +80,3 @@ Replace the DrawWebcam script with the following:
 		bgimg.guiTexture.texture = webcam;
 		webcam.Play();
 	}
-
