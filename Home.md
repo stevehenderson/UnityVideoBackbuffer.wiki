@@ -71,11 +71,11 @@ Select the MainCamera.  Add a new script component (C#).  Name it DrawWebCam.
 **NOTE:  The script we are attaching here is abitrarily attached to the MainCamera so it will start when the app starts.  Nothing in this script has anything to do with the MainCamera rendering**
 
 Replace the DrawWebcam script with the following:
-`
+
 	public void Start () {
 		WebCamTexture webcam = new WebCamTexture();
 		GameObject bgimg = GameObject.Find("BackgroundImage");
 		bgimg.guiTexture.texture = webcam;
 		webcam.Play();
 	}
-`
+
