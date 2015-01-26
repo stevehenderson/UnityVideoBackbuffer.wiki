@@ -5,7 +5,7 @@ In this tutorial (which is demonstrated in the git repository) I will show you h
 
 ***
 
-__Acknowledgement:  I borrowed a lot of text in the tutorial from  [this example (Unity 3)](http://jaymayblog.blogspot.com/2012/08/camera-feed-background-in-unity.html).  However, this earlier tutorial is a little old and didn't work out of the box on Unity 4.6.__
+__Acknowledgement:  I borrowed a lot of text in the tutorial from  [this excellent tutorial from Jay May](http://jaymayblog.blogspot.com/2012/08/camera-feed-background-in-unity.html).  However, this earlier tutorial is a little outdated and didn't work out of the box on Unity 4.6.__
 
 ***
 
