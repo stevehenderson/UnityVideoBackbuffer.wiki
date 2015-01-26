@@ -31,8 +31,11 @@ From the "GameObject" menu select "Camera".  This will put a new camera in the s
 Click on the Background Camera in the Hierarchy pane to select it, and in the Inspector pane click on the "Camera" header to open the properties for the Camera component (if it's not already open).  Set the following properties to these values (in this order):
 
 Clear Flags = "Solid Color"
+
 Culling Mask = "Nothing" (this unchecks all of the layers)
+
 Culling Mask = "Background" (so only the background layer draws)
+
 Depth = -1 (a lower depth than Main Camera so it will draw first)
 
 Uncheck the "Flare Layer" and "Audio Listener" components.  Keep the "GUILayer" component checked.
