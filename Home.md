@@ -16,7 +16,7 @@ Click on the "Layers" drop-down at the upper-right corner of the Unity editor wi
 
 3) Create a camera that will display the background video image.  This is the camera that will handle the back buffer.
 
-From the "GameObject" menu select the "Create Other" sub-menu and select "Camera".  This will put a new camera in the scene, the position and orientation of this background camera is not important.  Name the camera "Background Camera" in the Hierarchy pane.
+From the "GameObject" menu select "Camera".  This will put a new camera in the scene, the position and orientation of this background camera is not important.  Name the camera "Background Camera" in the Hierarchy pane.
 
 
 4) Setup the Background Camera for rendering only the video image.
@@ -30,21 +30,21 @@ Depth = -1 (a lower depth than Main Camera so it will draw first)
 
 Uncheck the "Flare Layer" and "Audio Listener" components.  Keep the "GUILayer" component checked.
 
-Near the top of the Inspector pane there is a choice box for "Layer", click this and select the "Background" layer you created in step 1.
+Near the top of the Inspector pane there is a choice box for "Layer", click this and select the "Background" layer you created in step 2.
 
-4) Create the Background Image as a GUITexture.
+4) Create the Background Image (backbiter) as a GUITexture.
 
-**NOTE:**  The GUITexture is a deprecated entity in Unity 4.6.  I tried using a Canvas Image, but couldn't get it to work.
+**NOTE: The GUITexture is a deprecated entity in Unity 4.6.  I tried using a Canvas Image, but couldn't get it to work.  Although the GUITexture is not a GameObject, it can still be added as a component (luckily)**
 
-From the "GameObject" menu at the top of the Unity IDE select "Add Empty"  Rename the object "BackgroundImage" in the hierarchy pane.  Click on it in the Hierarchy pane and in the Inspector.  In the "Component" Menu in Unity, Select Add.. then search for GUITexture.  Add a GUITexture to the "BackgroundImage" object.
+From the "GameObject" menu at the top of the Unity IDE select "Create Empty"  Rename the object "BackgroundImage" in the hierarchy pane.  Click on it in the Hierarchy pane.  In the "Component" Menu in Unity, Select "Add.." then search for GUITexture.  Add the GUITexture as a component to the empty "BackgroundImage" object.
 
-All of the "Pixel Inset" and "Border" values should all be set to zero.
+For the GUITexture component, all of the "Pixel Inset" and "Border" values should all be set to zero.
 
 Under the "Transform" component properties set the Position to (0.5, 0.5, 0) and the Scale to (1, 1, 1). This will cause the image to take up the full screen.
 
 Near the top of the Inspector pane there is a choice box for "Layer", click this and select the "Background" layer you created in step 1.
 
-In the asset portion of the Project pane, import a new image as an asset.  In the inspector, change the Texture Type to Sprite (2D and UI).
+We need a placeholder texture for the background image.  This will be replaced at runtime (with script) by the webcam image.  In the asset portion of the Project pane, import a new image as an asset.  In the inspector, change the Texture Type to Sprite (2D and UI).  Apply the changes when prompted.
 
 Select the BackgroundImage object in the Hierarchy. Under the GUITexture portion of the Inspector, select the recently imported sprite in the Texture properties box.
 
@@ -54,10 +54,28 @@ Select your "Main Camera" from the Hierarchy tab and open the properties for the
 
 Clear Flags = "Depth only" (so the color buffer with the background image isn't cleared).
 
-Culling Mask = Select everything EXCEPT "Background" I have Mixed.. where the following are selected:  Default TransparentFX, IgnoreRaycast, Water, UI 
+Culling Mask = Select everything EXCEPT "Background" (i.e. uncheck Background). You should have "Mixed.." where the following are selected:  Default TransparentFX, IgnoreRaycast, Water, UI 
 
 Depth = 0
 
-6) Test it.
+6) Test BackBuffer texture.
 
-If you run it at this point you should see the background image with your 3D geometry being drawn in front of it.
+At this point you should see the background image (from Step 4) with your 3D geometry being drawn in front of it.
+
+We are now ready to replace that texture with the webcam.
+
+7)  Adding the Webcamtexture with script.
+
+Select the MainCamera.  Add a new script component (C#).  Name it DrawWebCam.
+
+**NOTE:  The script we are attaching here is abitrarily attached to the MainCamera so it will start when the app starts.  Nothing in this script has anything to do with the MainCamera rendering**
+
+Replace the DrawWebcam script with the following:
+`
+	public void Start () {
+		WebCamTexture webcam = new WebCamTexture();
+		GameObject bgimg = GameObject.Find("BackgroundImage");
+		bgimg.guiTexture.texture = webcam;
+		webcam.Play();
+	}
+`
