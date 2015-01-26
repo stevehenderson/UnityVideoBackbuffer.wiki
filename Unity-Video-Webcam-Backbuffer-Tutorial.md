@@ -1,4 +1,4 @@
-# How to create a Unity 4.6+ application with a video/webcam backbuffer.
+# How to create a Unity 4.6+ application with a video/webcam backbuffer or background.
 
 In this tutorial (which is demonstrated in the git repository) I will show you how to place a web camera video in the background of a Unity 4.6 application.  This is required for video-see through Augmented Reality. 
 
